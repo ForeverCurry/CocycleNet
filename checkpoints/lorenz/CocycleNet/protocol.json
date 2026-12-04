@@ -1,0 +1,62 @@
+{
+  "artifact": {
+    "checkpoint": "checkpoints/lorenz/CocycleNet/best.pt",
+    "sha256": "ba2c84e9763cc327d1c32ad9f83e4e7f5803cb432983e57a9d0ea29ad36d43ee",
+    "source_archive": "docs/response/results/ablations/lorenz_gate_kaiming_e60_20261126_gpu3_v2/best.pt",
+    "seed": 2025,
+    "best_epoch": 2930,
+    "best_validation_mse": 1.4758225e-08,
+    "selection": "minimum validation free-rollout MSE"
+  },
+  "model": {
+    "state_dim": 3,
+    "complex": false,
+    "complex_dimensions": 0,
+    "stored_real_coordinates": 3,
+    "input_mean": [0.0, 0.0, 0.0],
+    "input_std": 14.0,
+    "experts": 60,
+    "gate_layers": 4,
+    "gate_hidden_dim": 128,
+    "gate_activation": "SiLU",
+    "gate_normalization": "LayerNorm, eps=1e-5, affine=false",
+    "mixing": "convex",
+    "evolution": "Cayley",
+    "delta_t": 0.1,
+    "cayley_coefficient": 0.5,
+    "effective_cayley_alpha": 0.05,
+    "beta": 1.0,
+    "radius_norm": "Euclidean norm over 3 normalized real coordinates",
+    "r0": 4.047282266616822,
+    "r1": 20.23641133308411,
+    "internal_rms_r0": 2.336699506117621,
+    "internal_rms_r1": 11.683497530588106
+  },
+  "data": {
+    "path": "dataset/Lorenz/Lorenz.npy",
+    "sha256": "a0167ec385feefb684fed7ac18794eeb77f59279eff55948b5e50a5a5378e078",
+    "shape": [20000, 1401, 3],
+    "downsample": 1,
+    "train_points": 30,
+    "validation_points": 30,
+    "test_points": 1000,
+    "train_indices": [0, 14000],
+    "validation_indices": [14000, 16000]
+  },
+  "training": {
+    "epochs": 3000,
+    "batch_trajectories": 128,
+    "steps_per_epoch": 109,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "scheduler": "cosine",
+    "gate_noise": "linear standard deviation 1 to 0 over 109000 optimizer updates; seed 902025"
+  },
+  "evaluation": {
+    "physical_sample_interval_seconds": 0.01,
+    "vpt_step_lyapunov_times": 0.00906,
+    "reference_std": 14.0,
+    "vpt_thresholds_normalized": [0.1, 0.2]
+  }
+}
