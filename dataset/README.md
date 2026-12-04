@@ -1,25 +1,3 @@
-# Benchmark data
-
-The benchmark archives use Git LFS. Install Git LFS before cloning or pulling the repository. The 6.14 GB KS archive is stored as four parts, each smaller than 2 GB. Assemble them into the array expected by the KS configuration and verify its SHA256 with the following command. [GitHub LFS size limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage)
-
-```bash
-git lfs pull
-bash dataset/KS/assemble.sh
-```
-
-| File | Shape and dtype | SHA256 | Sampling used by the configurations |
-| --- | --- | --- | --- |
-| `Pendulum/Pendulum.npy` | `(20000,1000,2)`, float64 | `4efa9e6b20a3a12c99c31597cf45593e35c491b4b37e76e7501c63522f00b6f3` | stride 5, `dt=0.05 s` |
-| `Pendulum/test_50s/test.npy` | `(4000,5001,2)`, float64 | `dad52c426abb902e99e9dbff4c19e8b916eca791cefecfda432afa4367c7329a` | test-only extension, stride 5, 1,001 points through 50 s |
-| `Lorenz/Lorenz.npy` | `(20000,1401,3)`, float64 | `a0167ec385feefb684fed7ac18794eeb77f59279eff55948b5e50a5a5378e078` | stride 1, `dt=0.01 s` |
-| `KS/KS_8pi.npy` | `(20000,300,128)`, float64 | `8a414519d972af3419f1e14742c30c9a2e7e4a39d52bab84db5543eaa6d86cc6` | stride 4, `dt=1.0` |
-
-Each full benchmark array is split by trajectory into train `[0,14000)`, validation `[14000,16000)`, and test `[16000,20000)`. The model configurations select their training, validation, and test prefixes as recorded in `configs/*.json`.
-
-The Pendulum 50-second file preserves the original 1,000 test-prefix frames byte-for-byte and extends the 4,000 test trajectories from `t=9.99 s` to `t=50 s`. Generation used float64 batched RK4 with internal step `0.001 s`. [Archived protocol and verification](Pendulum/test_50s/README.md)
-
-Pass alternate arrays using `--data PATH`. For a test-only array, add `--test-only` to the evaluation command.
-
 ## Generate benchmark data
 
 Run the shared Python entry point from the repository root. Each command creates a new output directory containing `data.npy`, `protocol.json`, and `status.json`. The protocol records the seed, integration and sampling settings, data shape, and software and generator identities. The completed status records the array's SHA256.
